@@ -148,3 +148,28 @@ class MatchingResponse(BaseModel):
     matched_skills: list[MatchedSkill]
     insufficient_skills: list[InsufficientSkill]
     missing_skills: list[MissingSkill]
+
+class SkillGapItem(BaseModel):
+    skill_id: int
+    skill_name: str
+    category: str
+    current_level: int
+    required_level: int
+    gap: int
+    status: str
+    priority: str
+
+
+class SkillGapResponse(BaseModel):
+    employee_id: int
+    employee_name: str
+    role_id: int
+    role_title: str
+    total_required_skills: int
+    matched_skills_count: int
+    skills_to_improve_count: int
+    high_priority_count: int
+    medium_priority_count: int
+    gap_percentage: float
+    skill_gaps: list[SkillGapItem]
+

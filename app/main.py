@@ -15,6 +15,8 @@ from app.routers.role_skills import (
     role_skills_router as roles_skills_router
 )
 
+from app.routers import skill_gaps
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -35,6 +37,8 @@ app.include_router(role_skills_router)
 app.include_router(roles_skills_router)
 
 app.include_router(matching.router)
+
+app.include_router(skill_gaps.router)
 
 @app.get("/")
 def home():

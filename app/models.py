@@ -54,6 +54,12 @@ class Skill(Base):
         back_populates="skill"
     )
 
+    trainings = relationship(
+        "Training",
+        back_populates="skill",
+        cascade="all, delete-orphan"
+    )
+
 
 # =========================
 # EMPLOYEE SKILLS
@@ -158,3 +164,30 @@ class RoleSkill(Base):
     )
 
 
+class Training(Base):
+    __tablename__ = "trainings"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    title = Column(String(150), nullable=False)
+
+    description = Column(Text, nullable=True)
+
+    skill_id = Column(
+        Integer,
+        ForeignKey("skills.id"),
+        nullable=False
+    )
+
+    target_level = Column(Integer, nullable=False)
+
+    duration_hours = Column(Integer, nullable=False)
+
+    provider = Column(String(100), nullable=True)
+
+    url = Column(String(255), nullable=True)
+
+    skill = relationship(
+        "Skill",
+        back_populates="trainings"
+    )

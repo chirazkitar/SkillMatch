@@ -17,6 +17,10 @@ from app.routers.role_skills import (
 
 from app.routers import skill_gaps
 
+from app.routers import trainings
+
+from app.routers import training_recommendations
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -39,6 +43,10 @@ app.include_router(roles_skills_router)
 app.include_router(matching.router)
 
 app.include_router(skill_gaps.router)
+
+app.include_router(trainings.router)
+
+app.include_router(training_recommendations.router)
 
 @app.get("/")
 def home():

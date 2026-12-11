@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from datetime import date
-
+from typing import Optional
 
 # =========================
 # EMPLOYEE SCHEMAS
@@ -173,3 +173,66 @@ class SkillGapResponse(BaseModel):
     gap_percentage: float
     skill_gaps: list[SkillGapItem]
 
+
+
+
+class TrainingCreate(BaseModel):
+    title: str = Field(min_length=3, max_length=150)
+    description: Optional[str] = None
+    skill_id: int = Field(gt=0)
+    target_level: int = Field(ge=1, le=5)
+    duration_hours: int = Field(gt=0)
+    provider: Optional[str] = None
+    url: Optional[str] = None
+
+
+class TrainingUpdate(BaseModel):
+    title: Optional[str] = Field(default=None, min_length=3, max_length=150)
+    description: Optional[str] = None
+    skill_id: Optional[int] = Field(default=None, gt=0)
+    target_level: Optional[int] = Field(default=None, ge=1, le=5)
+    duration_hours: Optional[int] = Field(default=None, gt=0)
+    provider: Optional[str] = None
+    url: Optional[str] = None
+
+
+class TrainingResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    description: Optional[str]
+    skill_id: int
+    target_level: int
+    duration_hours: int
+    provider: Optional[str]
+    url: Optional[str]
+
+class RecommendedTraining(BaseModel):
+    training_id: int
+    title: str
+    description: Optional[str]
+    target_level: int
+    duration_hours: int
+    provider: Optional[str]
+    url: Optional[str]
+
+
+class SkillTrainingRecommendation(BaseModel):
+    skill_id: int
+    skill_name: str
+    current_level: int
+    required_level: int
+    gap: int
+    priority: str
+    recommended_trainings: list[RecommendedTraining]
+
+
+class TrainingRecommendationResponse(BaseModel):
+    employee_id: int
+    employee_name: str
+    role_id: int
+    role_title: str
+    total_skills_with_gaps: int
+    total_recommended_trainings: int
+    recommendations: list[SkillTrainingRecommendation]
